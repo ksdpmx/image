@@ -2,7 +2,7 @@
 FROM alpine:3 AS builder
 
 ARG TARGETARCH
-ARG WIZCLI_VERSION="1.83.0"
+ARG WIZCLI_VERSION="1.87.0"
 
 SHELL ["/bin/sh", "-ec"]
 WORKDIR /tmp
