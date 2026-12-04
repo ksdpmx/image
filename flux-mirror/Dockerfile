@@ -1,6 +1,6 @@
 # 2026-09-22T16:23:38+0800
 FROM golang:1.27 AS builder
-ARG VERSION="6f6ba50b9e90c32c56b8458ae4a37a6fd052e155"
+ARG VERSION="4d0d2a476b0ff6f22e498197d28ab2c8d6fd85f4"
 
 WORKDIR /workspace
 RUN git clone https://github.com/ksdpmx/flux-mirror && \
