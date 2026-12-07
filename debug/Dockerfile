@@ -1,11 +1,13 @@
-# 2026-05-06T22:39:14+0800
+# 2026-12-07T14:16:36+0800
 FROM docker.io/debian:sid-slim AS crictl
 
 ARG TARGETARCH
 # https://github.com/kubernetes-sigs/cri-tools?tab=readme-ov-file#install
-ARG VERSION="v1.35.0"
-ARG SHA256SUM_AMD64="2e141e5b22cb189c40365a11807d69b76b9b3caced89fac2f4ec879408ce2177"
-ARG SHA256SUM_ARM64="519071de89b64c43e2a1661bb5489c6c3fd5e9e5fcef75e50e542b0c891f1118"
+ARG VERSION="v1.37.0"
+# crictl-${VERSION}-linux-amd64.tar.gz
+ARG SHA256SUM_AMD64="67c983ee8a6bbce73d39a186e633c5fe4f8a70e62171ac3bd92a9c1b2c601670"
+# crictl-${VERSION}-linux-arm64.tar.gz
+ARG SHA256SUM_ARM64="c9dfdf9ebc353a0027c88622206a5e90ee6f0e78cfabf1a9ef4dc575298fd555"
 
 SHELL ["/bin/bash", "-c"]
 WORKDIR /
@@ -18,7 +20,7 @@ RUN curl -LO "https://github.com/kubernetes-sigs/cri-tools/releases/download/${V
   | sha256sum -c - && \
   tar zxvf crictl-$VERSION-linux-${TARGETARCH}.tar.gz
 
-FROM ghcr.io/ksdpmx/curl:69c5861 AS curl
+FROM ghcr.io/ksdpmx/curl:45ed3d3 AS curl
 
 FROM docker.io/debian:sid-slim
 
