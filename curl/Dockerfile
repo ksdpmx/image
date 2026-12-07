@@ -1,6 +1,7 @@
-ARG VERSION="8.19.0"
+# 2026-12-07T13:53:32+0800
+ARG VERSION="8.23.0"
 
-FROM ghcr.io/ksdpmx/basebuilder:98cfd14 AS builder
+FROM ghcr.io/ksdpmx/basebuilder:df88818 AS builder
 ARG VERSION
 
 SHELL ["/bin/bash", "-c"]
